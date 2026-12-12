@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：江戸初期の外交と政治</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0f766e 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-scroll"></i> 高校日本史探究 プリントNo.32 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>江戸初期の外交と政治 マスタークイズ</span>
+        </h1>
+        <p class="text-indigo-100 text-xs md:text-sm mt-1">朱印船貿易・四つの口・鎖国の完成から、武断政治から文治政治への転換・好学大名まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-ship"></i><i class="fa-solid fa-book-open"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">江戸初期の外交と政治 全20問クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.32の全範囲を網羅した4択小テストです。<br>
+                リーフデ号事件・平戸商館・慶長遣欧使節・糸割符制度・朱印船貿易と日本町・山田長政、四つの口（長崎・対馬・薩摩・松前）・商場知行制と場所請負制、禁教令〜島原の乱〜出島とオランダ風説書・唐人屋敷、武断政治から文治政治（4代家綱・保科正之・慶安の変・末期養子緩和・殉死禁止・大名証人制廃止）および諸藩の好学大名まで徹底出題！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント32要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-teal-700 hover:from-indigo-700 hover:to-teal-600 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-indigo-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-800 tracking-wider uppercase">江戸初期の外交と政治 (No.32)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-950">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント32要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-indigo-100/80 text-xs">
+        高校日本史探究 授業プリントNo.32「江戸初期の外交と政治」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-800"></i> 江戸初期の外交と政治（No.32）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント32の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">⛵ 1. 江戸初期の和平外交と朱印船貿易</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>新教国（紅毛人）の来航</b>：1600年<b>リーフデ号</b>豊後漂着→オランダ人<b>ヤン＝ヨーステン（耶揚子）</b>とイギリス人<b>ウィリアム＝アダムズ（三浦按針）</b>を家康が登用。1609年<b>オランダ</b>、1613年<b>イギリス</b>が<b>平戸</b>に商館開設（旧教国のポルトガル・スペインは南蛮人）。</li>
+                        <li><b>スペインとの関係</b>：1610年京都商人<b>田中勝介</b>をノビスパン（メキシコ）へ派遣。1613年伊達政宗が<b>支倉常長</b>を<b>慶長遣欧使節</b>として派遣。</li>
+                        <li><b>貿易統制と朱印船貿易</b>：1604年<b>糸割符制度</b>（ポルトガルの生糸独占に対抗、京都・堺・長崎の三カ所商人→江戸・大坂が加わり五カ所商人）。家康の朱印状による<b>朱印船貿易</b>（島津・松浦・有馬氏や末次平蔵・茶屋四郎次郎・角倉了以・末吉孫左衛門ら）。輸入は生糸・絹織物・南海産物、輸出は銀・銅・硫黄・刀剣。東南アジア各地に<b>日本町</b>（シャムのアユタヤの<b>山田長政</b>など）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-teal-50 rounded-xl border border-teal-200">
+                    <span class="font-bold text-teal-900 block mb-1">🌏 2. 鎖国体制の完成と「四つの口」</span>
+                    <ul class="list-disc list-inside space-y-1 text-teal-950">
+                        <li><b>鎖国への歩み</b>：1612年幕府直轄地・1613年全国に<b>禁教令</b>（1614年高山右近ら追放）→ 1616年ヨーロッパ船の来航を<b>長崎・平戸</b>に限定 → 1623年英商館閉鎖・1624年スペイン船来航禁止 → 1633年<b>奉書船</b>以外の渡航禁止 → 1635年日本人の海外渡航・帰国全面禁止＆中国船を長崎に限定 → 1636年ポルトガル人を<b>出島</b>へ → 1637〜38年<b>島原の乱</b>（<b>益田時貞〔天草四郎〕</b>・原城・老中<b>松平信綱</b>が鎮圧）→ 1639年ポルトガル船来航禁止（鎖国完成）→ 1641年オランダ商館を平戸から<b>出島</b>へ移転（毎年<b>オランダ風説書</b>を提出）。1688年中国人を長崎の<b>唐人屋敷</b>に収容。</li>
+                        <li><b>「鎖国」と四つの口</b>：志筑忠雄がケンペル『日本誌』を抄訳した『鎖国論』に由来。①<b>長崎口</b>（幕府・長崎奉行→オランダ・中国）、②<b>対馬口</b>（宗氏→朝鮮：1607年回答兼刷還使で国交回復、1609年<b>己酉約条〔慶長条約〕</b>、<b>朝鮮通信使</b>）、③<b>薩摩口</b>（島津氏→琉球：1609年島津家久侵攻・日中両属・<b>慶賀使</b>と<b>謝恩使</b>）、④<b>松前口</b>（蠣崎氏改め<b>松前氏</b>→アイヌ：<b>商場知行制</b>から18世紀に<b>場所請負制</b>へ移行、鮭・鰊・煎海鼠・昆布など）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">📜 3. 武断政治から文治政治への転換と好学大名</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>武断政治とその限界</b>：家康・秀忠（広島の<b>福島正則</b>改易）・家光（熊本の<b>加藤忠広</b>改易）の厳格な大名処分（改易・減封・転封）により多数の<b>牢人</b>が発生し、かぶき者の横行など社会不安が拡大。</li>
+                        <li><b>文治政治への転換（4代徳川家綱）</b>：1651年<b>慶安の変（由井正雪の乱）</b>を契機に、将軍後見職の<b>保科正之</b>らが補佐して儒教的徳治主義に基づく<b>文治政治</b>へ転換。主な施策は①<b>末期養子の禁止の緩和</b>、②<b>殉死の禁止</b>、③<b>大名証人制（人質差し出し）の廃止</b>。</li>
+                        <li><b>諸藩の文教振興（好学大名）</b>：会津の<b>保科正之</b>（山崎闇斎招聘・稽古堂）、岡山の<b>池田光政</b>（熊沢蕃山登用・花畠教場・日本最古の庶民教育機関である郷学の<b>閑谷学校</b>）、水戸の<b>徳川光圀</b>（明の遺臣・朱舜水招聘・彰考館で『大日本史』編纂）、金沢の<b>前田綱紀</b>（木下順庵招聘・稲生若水庇護）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-indigo-800';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.32)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 江戸初期の外交（オランダ・イギリス） (No.32)",
+                question: "1600年のリーフデ号事件とオランダ・イギリスとの貿易開始に関する説明として、誤っているものはどれか？",
+                correctAnswer: "リーフデ号の乗組員であったオランダ人のウィリアム＝アダムズは「耶揚子」、イギリス人のヤン＝ヨーステンは「三浦按針」の日本名を与えられ、ともに長崎奉行に任命された。",
+                dummyAnswers: [
+                    "1600年に豊後に漂着したオランダ船リーフデ号の乗組員のうち、オランダ人のヤン＝ヨーステン（耶揚子）とイギリス人のウィリアム＝アダムズ（三浦按針）が徳川家康の外交顧問として登用された。",
+                    "1609年にオランダが、1613年にイギリスがそれぞれ江戸幕府から貿易を許可され、肥前国の平戸に商館を開設した。",
+                    "当時、カトリック（旧教）国のポルトガル人・スペイン人は「南蛮人」と呼ばれ、プロテスタント（新教）国のオランダ人・イギリス人は「紅毛人」と呼ばれた。"
+                ],
+                explanation: "ヤン＝ヨーステン（オランダ人）の日本名が「耶揚子（やようす：東京駅八重洲口の由来）」、ウィリアム＝アダムズ（イギリス人）の日本名が「三浦按針」です！"
+            },
+            {
+                category: "2. スペインとの関係と慶長遣欧使節 (No.32)",
+                question: "江戸幕府初期のスペイン（イスパニア）との外交交渉に関する説明として、正しいものはどれか？",
+                correctAnswer: "1610年に家康が京都商人の田中勝介をノビスパン（メキシコ）へ派遣したほか、1613年には仙台藩主の伊達政宗が家臣の支倉常長を慶長遣欧使節としてスペインやローマへ派遣した。",
+                dummyAnswers: [
+                    "1613年に薩摩藩主の島津家久が山田長政を慶長遣欧使節としてスペインへ派遣し、マニラとの独占貿易権を獲得した。",
+                    "1610年に幕府はスペインとの国交を完全に断絶し、田中勝介を長崎で処刑した。",
+                    "支倉常長は1600年のリーフデ号に乗ってメキシコへ渡り、帰国後に平戸のイギリス商館長に就任した。"
+                ],
+                explanation: "家康は太平洋貿易の開拓を目指して1610年に田中勝介をノビスパン（メキシコ）へ送り、1613年には伊達政宗が支倉常長を慶長遣欧使節として派遣しました。"
+            },
+            {
+                category: "3. 糸割符制度の仕組み (No.32)",
+                question: "1604年に江戸幕府が創設した「糸割符制度（いとわっぷせいど）」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "ポルトガル船がもたらす日本産の銀や刀剣を幕府の代官が個別に買い上げ、全国の農民へ直接分配する制度であった。",
+                dummyAnswers: [
+                    "ポルトガル商人による中国産生糸の独占的販売と価格つり上げに対抗するため、1604年に設けられた貿易統制制度である。",
+                    "当初は京都・堺・長崎の三カ所商人で「糸割符仲間」を結成して中国産生糸を一括購入し、国内の商人に配分した。",
+                    "のちに江戸・大坂の商人も糸割符仲間に加わって「五カ所商人」となり、オランダ船や中国船がもたらす生糸にも適用された。"
+                ],
+                explanation: "糸割符制度（1604年創設）は、ポルトガル船がもたらす「中国産生糸」を京都・堺・長崎（のち江戸・大坂を加えた五カ所商人）の糸割符仲間が一括購入して価格を抑える制度です。"
+            },
+            {
+                category: "4. 朱印船貿易と東南アジアの日本町 (No.32)",
+                question: "江戸時代初期に盛んに行われた「朱印船貿易」と「日本町」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "朱印船貿易の主要な輸出品は生糸・絹織物・砂糖・皮革であり、主要な輸入品は銀・銅・硫黄・刀剣であった。",
+                dummyAnswers: [
+                    "将軍の海外渡航許可証である朱印状を携帯した朱印船は、琉球・台湾・ルソン・アンナン・シャムなど東南アジア各地へ渡航した。",
+                    "朱印船貿易には島津家久・松浦鎮信・有馬晴信らの諸大名のほか、長崎の末次平蔵、京都の茶屋四郎次郎・角倉了以、平野の末吉孫左衛門らの豪商が参加した。",
+                    "朱印船の寄港地には渡航日本人の自治都市である「日本町」が形成され、シャム（タイ）のアユタヤの日本町では山田長政が活躍した。"
+                ],
+                explanation: "日本から東南アジアへの「輸出品」が銀・銅・硫黄・刀剣であり、日本への「輸入品」が生糸・絹織物・南海産物（砂糖・皮革など）です！"
+            },
+            {
+                category: "5. 朝鮮との国交回復と己酉約条（慶長条約） (No.32)",
+                question: "文禄・慶長の役後に途絶えていた朝鮮との国交回復と通交体制に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1609年の己酉約条により、朝鮮との貿易は京都の五カ所商人が独占し、朝鮮使節は長崎の唐人屋敷までしか来日できなかった。",
+                dummyAnswers: [
+                    "1607年に朝鮮から回答兼刷還使が来日して日朝の国交が回復し、のちに将軍の代替わりごとに祝賀のため来日する「朝鮮通信使」へと発展した。",
+                    "1609年に朝鮮政府と対馬藩の宗義智との間で「己酉約条（慶長条約）」が結ばれ、宗氏が日朝貿易を独占し、釜山の倭館で歳遣船20隻を限度に交易することが定められた。",
+                    "朝鮮通信使は釜山から対馬・瀬戸内海・大坂・京都を経て東海道を通り、江戸まで参府して文化交流にも大きな役割を果たした。"
+                ],
+                explanation: "1609年の己酉約条（慶長条約）によって日朝貿易を独占したのは対馬藩の「宗氏」であり、交易は朝鮮の「釜山（倭館）」で行われました。"
+            },
+            {
+                category: "6. 琉球王国の両属体制と慶賀使・謝恩使 (No.32)",
+                question: "江戸時代における薩摩藩と琉球王国の関係に関する説明として、正しいものはどれか？",
+                correctAnswer: "1609年に薩摩藩主の島津家久が琉球へ侵攻して奄美大島などを直轄地とし、琉球王国は明・清に朝貢しながら薩摩藩にも服属する「日中両属」のもとで、徳川新将軍の就任を祝う「慶賀使」と琉球国王の即位を感謝する「謝恩使」を江戸へ派遣した。",
+                dummyAnswers: [
+                    "1609年に松前氏が琉球王国を滅ぼして藩を置き、以後琉球は明・清との朝貢関係を完全に断絶した。",
+                    "琉球王国から江戸へ派遣された使節のうち、琉球国王の就任を感謝する使節を「慶賀使」、徳川新将軍の就任を祝賀する使節を「謝恩使」と呼んだ。",
+                    "琉球王国は薩摩藩の支配を脱してポルトガルと軍事同盟を結び、長崎の出島を直接管理した。"
+                ],
+                explanation: "1609年の島津家久の侵攻以降、琉球王国は中国（明・清）への朝貢を続けながら薩摩藩（幕府）にも従う日中両属体制となり、新将軍祝賀の「慶賀使」と新国王即位感謝の「謝恩使」を江戸に派遣しました。"
+            },
+            {
+                category: "7. 蝦夷地支配と商場知行制・場所請負制 (No.32)",
+                question: "江戸時代の蝦夷地（北海道）における松前藩の支配とアイヌ交易に関する説明として、誤っているものはどれか？",
+                correctAnswer: "松前藩は渡島半島南部の「和人地」とそれ以外の「蝦夷地」でアイヌと和人が自由に混住して耕作することを奨励し、米作を中心とした藩財政を築いた。",
+                dummyAnswers: [
+                    "蠣崎氏が松前氏と改称して松前藩を立て、徳川家康から蝦夷地（アイヌ）との交易独占権を保障された。",
+                    "当初は松前藩主や上級家臣が知行地として与えられた特定の交易区域（商場）でアイヌと独占的に交易する「商場知行制」が行われた。",
+                    "18世紀になると、藩主や家臣が商場の交易権を商人に委託して運上金を徴収する「場所請負制」へ移行し、商人がアイヌに苛酷な労働を強いて鮭・鰊・煎海鼠・昆布などを生産させた。"
+                ],
+                explanation: "寒冷な松前藩では米がとれなかったため、アイヌとの交易独占権が藩財政の基盤でした。また和人居住地の「和人地」とアイヌ居住地の「蝦夷地」を分け、原則として混住を禁止していました。"
+            },
+            {
+                category: "8. 「鎖国」の語源と「四つの口」 (No.32)",
+                question: "江戸時代の対外関係を示す「鎖国」という言葉の由来と、「四つの口」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "江戸幕府が1639年に公式に「鎖国令」という名称の法令を発布してすべての外国との通交を完全に遮断したため、これを「四つの口」と呼ぶ。",
+                dummyAnswers: [
+                    "「鎖国」という言葉は、1801年に長崎の蘭学者・志筑忠雄がドイツ人医師ケンペルの『日本誌』の一部を抄訳した『鎖国論』で初めて用いた標語である。",
+                    "江戸時代は完全な閉鎖ではなく、幕府管理下の①長崎口（オランダ・中国）に加え、特定の大名を通じた②対馬口（宗氏→朝鮮）、③薩摩口（島津氏→琉球）、④松前口（松前氏→アイヌ）の「四つの口」を通じて海外とつながっていた。",
+                    "オランダ商館長（カピタン）は毎年幕府に海外情報をまとめた「オランダ風説書」を提出し、幕府はこれを通じて国際情勢を把握していた。"
+                ],
+                explanation: "「鎖国」という語は幕府の公式法令名ではなく、1801年に志筑忠雄がケンペル『日本誌』を抄訳した『鎖国論』で用いた言葉です。実際は「四つの口」を通じて東アジア・ヨーロッパと通交していました。"
+            },
+            {
+                category: "9. 禁教令の強化と段階的な鎖国への歩み (No.32)",
+                question: "江戸幕府がキリスト教禁教と貿易統制を段階的に強化していった過程に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1616年に幕府はポルトガル・スペインの宣教師の保護を宣言し、ヨーロッパ船が日本全国のどの港にも自由に来航できるようにした。",
+                dummyAnswers: [
+                    "1612年に幕府直轄地、1613年に全国へ禁教令を発布し、1614年にはキリシタン大名の高山右近や宣教師ら300余人をマニラ・マカオへ追放した。",
+                    "1616年に明船を除くヨーロッパ船の来航地を長崎と平戸の2港に限定し、1622年には長崎で多くの宣教師・信徒が処刑される元和の大殉教が起こった。",
+                    "1623年にイギリスが経営不振から平戸商館を閉鎖し、1624年にスペイン船の来航が禁止された。"
+                ],
+                explanation: "2代将軍徳川秀忠の1616年、幕府は禁教を徹底するため明（中国）船を除くヨーロッパ船の寄港地を「長崎」と「平戸」の2港に限定しました。"
+            },
+            {
+                category: "10. 寛永期の鎖国完成（1633〜1641年） (No.32)",
+                question: "3代将軍徳川家光の時代（寛永期）に出された一連の対外統制令に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1639年にオランダ船の来航を禁止したのち、1641年にポルトガル人を平戸から長崎の出島へ移して貿易を独占させた。",
+                dummyAnswers: [
+                    "1633年に老中連署の奉書をもつ「奉書船」以外の日本船の海外渡航を禁止した。",
+                    "1635年に日本人の海外渡航と海外在住日本人の帰国を全面的に禁止し、明（中国）船の来航地も長崎1港に限定した。",
+                    "1636年に長崎の人工島である「出島」へポルトガル人を収容し、1639年にポルトガル船の来航を禁止（鎖国の完成）、1641年には平戸のオランダ商館を出島へ移した。"
+                ],
+                explanation: "1636年に出島へ移されたのは「ポルトガル人」で、1639年に来航が禁止されたのも「ポルトガル船」です！その後の1641年に「オランダ人」が平戸から出島へ移されました。"
+            },
+            {
+                category: "11. 島原の乱（1637〜1638年） (No.32)",
+                question: "1637〜1638年に起こった「島原の乱」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "島原の乱はオランダ商館長が幕府打倒を呼びかけて起こした反乱であり、老中松平信綱が敗北して九州が独立国となった。",
+                dummyAnswers: [
+                    "肥前国島原藩主の松倉氏や肥後国天草領主の寺沢氏による苛酷な年貢の取り立て（苛政）と厳しいキリスト教弾圧に苦しんだ農民たちが起こした一揆である。",
+                    "旧有馬氏・旧小西氏の牢人らが指導し、当時16歳の益田時貞（天草四郎）を総大将に推戴して肥前国の原城に立てこもった。",
+                    "幕府は老中松平信綱を総大将とする12万余の大軍とオランダ船の砲撃によって1638年に鎮圧し、翌1639年のポルトガル船来航禁止（鎖国完成）の直接の契機となった。"
+                ],
+                explanation: "島原の乱は領主の苛政と禁教に苦しむ農民・牢人が益田時貞（天草四郎）を総大将に原城に立てこもった一揆で、老中松平信綱やオランダ船の砲撃によって鎮圧されました。"
+            },
+            {
+                category: "12. 長崎貿易の変遷と唐人屋敷 (No.32)",
+                question: "鎖国完成後の長崎貿易と外国人の管理に関する説明として、正しいものはどれか？",
+                correctAnswer: "中国（明・清）人は当初長崎市中に雑居していたが、密貿易の防止とキリスト教統制のため1688年に長崎の「唐人屋敷」に収容されるようになった。",
+                dummyAnswers: [
+                    "オランダ人は1641年以降も長崎市中の好きな場所に自由に居住し、キリスト教の教会を建てることが許されていた。",
+                    "1636年から1715年にかけて長崎のオランダ東インド会社の輸入品構成をみると、生糸の割合が大幅に増加して約60%を占めるようになった。",
+                    "1688年にポルトガル人とイギリス人が長崎の唐人屋敷へ移され、幕末まで貿易を続けた。"
+                ],
+                explanation: "中国（明・清）人は1688年に長崎の「唐人屋敷」に収容されました。なお、資料の円グラフからもわかるように、1636年に輸入の約60%を占めていた生糸は国内生産の発達により1715年には約8%へ激減し、砂糖・毛織物・絹織物などの比重が高まりました。"
+            },
+            {
+                category: "13. 武断政治と大名改易・社会不安 (No.32)",
+                question: "家康・秀忠・家光の3代にわたる「武断政治」とその結果生じた社会問題に関する説明として、誤っているものはどれか？",
+                correctAnswer: "2代将軍徳川秀忠は末期養子を無制限に認めたため、関ヶ原の戦い以降に大名が改易された事例は1件もなかった。",
+                dummyAnswers: [
+                    "家康・秀忠・家光は武家諸法度違反や世嗣断絶（末期養子の禁止）を理由に、有力大名を含む多くの大名を厳しく改易・減封・転封した。",
+                    "2代将軍秀忠のときには広島の福島正則が居城の無断修築を理由に改易され、3代将軍家光のときには熊本の加藤忠広が改易された。",
+                    "相次ぐ大名の改易・減封によって主君を失った多数の「牢人（浪人）」が発生し、彼らの不満の増大や「かぶき者」の横行など深刻な社会不安が生じた。"
+                ],
+                explanation: "初期の武断政治では外様大名を中心に厳しい改易・減封が行われ（秀忠期の福島正則、家光期の加藤忠広など）、その結果あふれた多数の牢人が社会不安の火種となりました。"
+            },
+            {
+                category: "14. 文治政治への転換と慶安の変（1651年） (No.32)",
+                question: "江戸幕府が「武断政治」から「文治政治」へ転換する直接の契機となった事件と当時の政治体制に関する説明として、正しいものはどれか？",
+                correctAnswer: "1651年に3代将軍家光が没して幼少の4代将軍徳川家綱が就任した直後、軍学者の由井正雪らが幕府転覆を企てた「慶安の変」が発覚し、将軍後見職の保科正之らが牢人対策と文治政治への転換を進めた。",
+                dummyAnswers: [
+                    "1651年に松平信綱が慶安の変を起こして4代将軍家綱を暗殺したため、大老の井伊直弼が武断政治をさらに強化した。",
+                    "慶安の変は薩摩藩の島津家久が琉球の兵を率いて江戸城を占拠した事件であり、この結果として参勤交代が廃止された。",
+                    "4代将軍徳川家綱は自ら武断政治を推進し、末期養子の禁止をさらに厳格化してすべての外様大名を改易した。"
+                ],
+                explanation: "1651年（慶安4年）、家光死去・家綱就任の直後に起きた由井正雪・丸橋忠弥らの「慶安の変」により、幕府は従来の強圧的な武断政治を改め、保科正之らの補佐のもとで文治政治へと大きく舵を切りました。"
+            },
+            {
+                category: "15. 文治政治の具体的施策（4代将軍家綱期） (No.32)",
+                question: "4代将軍徳川家綱の治世に、保科正之らの補佐によって実施された文治政治の具体的施策として、誤っているものはどれか？",
+                correctAnswer: "大名への統制をさらに強めるため、すべての大名に対して当主の死の直前に養子を迎える「末期養子」を全面的に禁止した。",
+                dummyAnswers: [
+                    "大名の御家断絶とそれに伴う牢人の増加を防ぐため、50歳未満の大名が危篤の際に養子を願い出る「末期養子の禁止の緩和」を行った。",
+                    "主君の死に際して家臣が後追い自殺をする野蛮な風習をなくすため、「殉死の禁止」を命じた。",
+                    "大名の妻子や重臣を人質として江戸に差し出させていた「大名証人制」を廃止した。"
+                ],
+                explanation: "家綱期（保科正之の補佐）の文治政治では、牢人発生を抑えるために従来の「末期養子の禁止」を「緩和」しました！また「殉死の禁止」「大名証人制（人質の差し出し）廃止」も行われました。"
+            },
+            {
+                category: "16. 文治政治の特徴と時期区分 (No.32)",
+                question: "江戸幕府における「文治政治」の時期と特徴に関する説明として、最も適切なものはどれか？",
+                correctAnswer: "4代家綱・5代綱吉・6代家宣・7代家継の時期にあたり、武力による威圧ではなく儒教的徳治主義に基づき、法律・制度・儀礼の整備や文教興隆によって平和と秩序の維持を目指した。",
+                dummyAnswers: [
+                    "初代家康・2代秀忠・3代家光の時期にあたり、大名の改易や転封を繰り返して武力による圧倒的支配を確立した。",
+                    "文治政治期には儒教が厳しく弾圧され、幕府は全国の学校や私塾をすべて閉鎖した。",
+                    "文治政治とは天皇に政治の実権をすべて返上し、将軍職を廃止する政治方針のことである。"
+                ],
+                explanation: "文治政治期（4代家綱〜7代家継）は、儒教的徳治主義を理念に掲げ、礼法・制度の整備と学問の奨励（文教興隆）を通じて社会の安定を図りました。"
+            },
+            {
+                category: "17. 諸藩の文教振興（好学大名①：保科正之・池田光政） (No.32)",
+                question: "江戸時代前期に藩政改革と文教振興を進めた「好学大名」のうち、会津藩の保科正之と岡山藩の池田光政に関する説明として、誤っているものはどれか？",
+                correctAnswer: "岡山藩主の池田光政は朱舜水を招聘して『大日本史』の編纂を始め、会津藩主の保科正之は熊沢蕃山を登用して閑谷学校を設立した。",
+                dummyAnswers: [
+                    "徳川秀忠の子で会津藩主となった保科正之は、朱子学者の山崎闇斎を招聘するとともに、藩校の稽古堂を設けた。",
+                    "岡山藩主の池田光政は、陽明学者の熊沢蕃山を登用して治水などの藩政改革を進め、家臣教育のために花畠教場を設立した。",
+                    "池田光政はさらに、領内の庶民にも学問を学ばせるため、現存する日本最古の庶民教育機関（郷学）である閑谷学校を設立した。"
+                ],
+                explanation: "会津の保科正之＝山崎闇斎招聘・稽古堂、岡山の池田光政＝熊沢蕃山登用・花畠教場・閑谷学校です！朱舜水招聘と『大日本史』編纂は水戸藩主の徳川光圀です。"
+            },
+            {
+                category: "18. 諸藩の文教振興（好学大名②：徳川光圀・前田綱紀） (No.32)",
+                question: "水戸藩の徳川光圀と加賀（金沢）藩の前田綱紀の文教政策に関する説明として、正しいものはどれか？",
+                correctAnswer: "水戸藩主の徳川光圀は明の遺臣である朱舜水を招聘して彰考館を設け『大日本史』の編纂を開始し、金沢藩主の前田綱紀は木下順庵を招聘し本草学者の稲生若水を庇護した。",
+                dummyAnswers: [
+                    "水戸藩主の徳川光圀は山崎闇斎を招聘して稽古堂を開き、金沢藩主の前田綱紀は熊沢蕃山を登用して閑谷学校を開いた。",
+                    "徳川光圀はキリスト教の布教を奨励して長崎に出島を建設し、前田綱紀は慶安の変を起こして幕府を倒そうとした。",
+                    "『大日本史』は加賀藩の前田綱紀がオランダ風説書をもとに執筆した西洋地理書である。"
+                ],
+                explanation: "水戸の徳川光圀＝朱舜水招聘・彰考館・『大日本史』編纂（水戸学の源流）、金沢の前田綱紀＝木下順庵招聘・稲生若水庇護（『庶物類纂』）の組み合わせを確実に覚えましょう！"
+            },
+            {
+                category: "19. 江戸時代初期の外交・政治出来事の年代配列 (No.32)",
+                question: "次の①〜④の出来事を年代の古い順に正しく並べたものはどれか？\n① 慶安の変（由井正雪の乱）　② 糸割符制度の創設　③ ポルトガル船の来航禁止（鎖国の完成）　④ 島原の乱の勃発",
+                correctAnswer: "② → ④ → ③ → ①",
+                dummyAnswers: [
+                    "② → ③ → ④ → ①",
+                    "④ → ② → ③ → ①",
+                    "② → ④ → ① → ③"
+                ],
+                explanation: "②糸割符制度創設（1604年）→ ④島原の乱勃発（1637年）→ ③ポルトガル船来航禁止（1639年）→ ①慶安の変（1651年）の順です。"
+            },
+            {
+                category: "20. プリントNo.32 総合確認問題 (No.32)",
+                question: "プリントNo.32「江戸初期の外交と政治」の全体像をまとめた説明として、最も適切なものはどれか？",
+                correctAnswer: "江戸幕府は初期の和平外交・朱印船貿易から禁教令・貿易統制を強めて「四つの口」による鎖国体制を完成させるとともに、1651年の慶安の変を機に武断政治から儒教的徳治主義に基づく文治政治へと転換した。",
+                dummyAnswers: [
+                    "江戸幕府は1603年の開府と同時にすべての外国との貿易と通信を禁止し、1651年の慶安の変をきっかけに大名の改易を強化する武断政治へ移行した。",
+                    "江戸幕府はポルトガル・スペインと軍事同盟を結んでオランダ・イギリスを追放し、朝鮮・琉球・蝦夷地への航路をすべて閉鎖した。",
+                    "4代将軍徳川家綱の時代には殉死が義務づけられ、末期養子の全面禁止や大名証人制の新設によって牢人がさらに増加した。"
+                ],
+                explanation: "プリントNo.32の要点は、①初期の和平外交（朱印船貿易・糸割符制・東アジア通交）→ ②禁教と貿易統制による鎖国完成（「四つの口」）→ ③慶安の変を契機とする武断政治から文治政治（4代家綱・保科正之・好学大名）への転換です！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-indigo-800 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：江戸初期の外交と政治 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！朱印船貿易・糸割符制度・「四つの口」・鎖国の完成から、武断政治から文治政治への転換や好学大名まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-800 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！鎖国完成までの年代や四つの口、4代家綱・保科正之の文治政治のポイントがしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント32要点まとめ」ボタンから、ポルトガルとオランダの出島移転年や好学大名の業績を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.32をもう一度チェック！①初期の和平外交と朱印船、②鎖国と四つの口、③武断政治から文治政治への転換の3ブロックに分けて整理しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
